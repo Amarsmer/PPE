@@ -8,6 +8,7 @@ from nav_msgs.msg import Path
 from geometry_msgs.msg import PoseStamped
 from builtin_interfaces.msg import Time
 from ppe_interfaces.srv import RequestPath
+from rcl_interfaces.msg import ParameterDescriptor
 
 """
 Sends a client request to path_generation and saves the full path msg, then publishes it to rviz.
@@ -18,10 +19,10 @@ class PathPublisher(Node):
         super().__init__('path_publisher')
 
         # Declare parameters
-        self.declare_parameter('total_time', 120.0)
+        self.declare_parameter('total_time', 120.0, ParameterDescriptor(dynamic_typing=True))
         self.declare_parameter('dt', 0.1)
 
-        self.total_time = self.get_parameter('total_time').value
+        self.total_time = float(self.get_parameter('total_time').value)
         self.dt = self.get_parameter('dt').value
 
         self.publisher = self.create_publisher(Path, 'set_path', 10)

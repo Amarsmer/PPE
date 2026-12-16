@@ -61,10 +61,11 @@ class Controller(Node):
         if not self.rov.ready:
             return
 
+        # Keep publishing "ready": a one-shot message is lost if control_manager is still starting up
+        msg = Bool()
+        msg.data = True
+        self.ready_publisher.publish(msg)
         if not self.sent_ready:
-            msg = Bool()
-            msg.data = True
-            self.ready_publisher.publish(msg)
             self.get_logger().info(f'Ready publishing: {msg.data}')
             self.sent_ready = True
 

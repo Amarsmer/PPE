@@ -29,6 +29,20 @@ Panels:
 Visualization Manager:
   Class: ""
   Displays:
+    - Class: rviz_default_plugins/Image
+      Name: Onboard camera
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ppe/onboard_camera
+      Normalize Range: true
+      Median window: 5
+      Min Value: 0
+      Max Value: 1
+      Value: true
     - Name: PoseArrow
       Class: rviz_default_plugins/Marker
       Enabled: true
@@ -480,7 +494,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 20.
+      Distance: 8.
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -489,16 +503,16 @@ Visualization Manager:
       Focal Point:
         X: 0.
         Y: 0.
-        Z: -7.639860153198242
+        Z: 0.
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 1.5698
-      Target Frame: <Fixed Frame>
+      Pitch: 0.6
+      Target Frame: ppe/base_link
       Value: Orbit (rviz)
-      Yaw: 4.71238898038469
+      Yaw: 3.14159265
     Saved: ~
 Window Geometry:
   Displays:
