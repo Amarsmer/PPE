@@ -342,7 +342,8 @@ def compute_target(path, dt, shift = 0, quat = False):
     if quat:
         return [x, y, z, *quat_next, u, v, w, p, q, r]
     else:
-        phi, theta, psi = quat_to_euler(quat_next)
+        # quat_next is [w, x, y, z]; scipy expects [x, y, z, w]
+        phi, theta, psi = quat_to_euler([quat_next[1], quat_next[2], quat_next[3], quat_next[0]])
         return [x, y, z, phi, theta, psi, u, v, w, p, q, r]
 
 

@@ -8,6 +8,7 @@ def generate_launch_description():
     sl.declare_arg('spawn', default_value=True)
     sl.declare_arg('thr',default_value = 'thrusters_plasmar2')
     sl.declare_arg('nb_thr',4)
+    sl.declare_arg('rviz_view', default_value='follow')
 
     with sl.group(if_arg='gui'):
         sl.gz_launch(sl.find('ppe_description', 'world.sdf'), "-r")
@@ -24,6 +25,7 @@ def generate_launch_description():
     with sl.group(if_arg='spawn'):
         sl.include('ppe_description', 'upload_rov_launch.py',
                    launch_arguments={'thr': sl.arg('thr'), 
-                                     'nb_thr' : sl.arg('nb_thr')})
+                                     'nb_thr' : sl.arg('nb_thr'),
+                                     'rviz_view': sl.arg('rviz_view')})
 
     return sl.launch_description()

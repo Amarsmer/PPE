@@ -7,6 +7,7 @@ sl.declare_arg('ground_truth',default_value=True)
 sl.declare_arg('sliders',default_value=True)
 sl.declare_arg('camera', True)
 sl.declare_arg('gazebo_world_name', 'none')
+sl.declare_arg('rviz_view', 'follow')
 
 sl.declare_arg('thr','thrusters_plasmar2')
 sl.declare_arg('nb_thr',4)
@@ -25,7 +26,7 @@ def launch_setup():
     # robot state publisher
     sl.include('ppe_description', 'state_publisher_launch.py',
                launch_arguments={'namespace': ns, 'use_sim_time': sl.sim_time, 'jsp': False,
-                                 'thr': thr})
+                                 'thr': thr, 'rviz_view': sl.arg('rviz_view')})
                
     with sl.group(ns=ns):
                     
@@ -51,6 +52,9 @@ def launch_setup():
             # otherwise publish ground truth as another link to get, well, ground truth
             sl.node('pose_to_tf',parameters={'child_frame': ns+'/base_link_gt'})
         
+        # onboard camera image (sensor defined in the xacro)
+        bridges.append(GazeboBridge(f'/{ns}/onboard_camera', 'onboard_camera', 'sensor_msgs/Image', GazeboBridge.gz2ros))
+
         # thrusters and steering
         for t in range(1, 1+nb_thr):
             thruster = f'thruster{t}'
